@@ -16,6 +16,7 @@ return new class extends Migration
             $table->enum('jenis_kelamin', ['L', 'P']);
             $table->text('alamt'); // Mengikuti ejaan kolom pada README/SQL
             $table->string('no_telepon', 20);
+            $table->timestamps();
         });
     }
 
