@@ -14,7 +14,7 @@
 </div>
 
 <div class="panel overflow-hidden">
-    <table class="table table-hover align-middle mb-0">
+    <table class="table table-hover align-middle mb-0 datatable">
         <thead>
             <tr>
                 <th width="60">#</th>
