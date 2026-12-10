@@ -456,6 +456,7 @@
                             </button>
                         </form>
                         @else
+                        <a href="{{ route('login') }}" class="btn btn-std btn-brand">Masuk</a>
                         @endauth
                     </div>
                 </div>
