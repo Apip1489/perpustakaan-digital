@@ -3,16 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Perpustakaan Digital</title>
+    <title>Masuk - Perpustakaan Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --bg-dark: #0b1120;
-            --bg-card: #111827;
-            --accent-primary: #3b82f6;
-            --accent-secondary: #8b5cf6;
-            --text-muted-custom: #94a3b8;
+            --paper-bg: #f6f3ec;
+            --paper-elevated: #fffdf9;
+            --ink-primary: #1b2420;
+            --ink-secondary: #58635d;
+            --ink-muted: #7c8781;
+            --border-warm: #e2dbd0;
+            --brand-primary: #b84a27;       /* Terracotta / bata hangat */
+            --brand-primary-hover: #9c3c1e;
+            --brand-accent: #1f4e46;        /* Hijau pinus gelap */
+            --brand-accent-soft: #e6efe9;
+            --danger-bg: #fdf0ed;
+            --danger-border: #e5a99c;
+            --danger-text: #992915;
         }
 
         * {
@@ -22,358 +33,369 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background-color: var(--bg-dark);
-            color: #f8fafc;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-            overflow-x: hidden;
+            background-color: var(--paper-bg);
+            color: var(--ink-primary);
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .login-container {
+        .login-layout {
             min-height: 100vh;
             display: grid;
-            grid-template-columns: 1.15fr 1fr;
+            grid-template-columns: 1.05fr 1fr;
         }
 
-        /* Panel Kiri: Showcase Visual Perpustakaan Digital */
-        .showcase-panel {
-            position: relative;
-            padding: 3.5rem;
+        /* Kolom Kiri: Editorial / Ruang Baca */
+        .editorial-side {
+            background-color: var(--brand-accent);
+            color: #f4f1ea;
+            padding: 3rem 3.5rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background:
-                radial-gradient(circle at 15% 20%, rgba(59, 130, 246, 0.28), transparent 45%),
-                radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.25), transparent 45%),
-                linear-gradient(145deg, #0f172a 0%, #1e1b4b 100%);
-            border-right: 1px solid rgba(255, 255, 255, 0.08);
-            overflow: hidden;
-        }
-
-        .grid-pattern {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 36px 36px;
-            pointer-events: none;
-        }
-
-        .brand-badge {
             position: relative;
-            z-index: 2;
+        }
+
+        .brand-mark {
             display: inline-flex;
             align-items: center;
-            gap: 0.75rem;
-            padding: 0.6rem 1rem;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            backdrop-filter: blur(10px);
-            width: fit-content;
-            font-weight: 600;
-            font-size: 0.92rem;
+            gap: 0.65rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.01em;
+            color: #f4f1ea;
+            text-decoration: none;
         }
 
-        .brand-badge i {
-            color: #60a5fa;
-            font-size: 1.15rem;
+        .brand-mark-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: var(--brand-primary);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
         }
 
-        .showcase-content {
-            position: relative;
-            z-index: 2;
-            max-width: 520px;
+        .editorial-body {
+            max-width: 460px;
+            margin: 2.5rem 0;
         }
 
-        .showcase-title {
-            font-size: clamp(2rem, 3.2vw, 3rem);
-            font-weight: 800;
+        .editorial-kicker {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #d9b89c;
+            margin-bottom: 0.85rem;
+        }
+
+        .editorial-title {
+            font-family: "Fraunces", Georgia, serif;
+            font-size: clamp(2rem, 3.1vw, 2.85rem);
+            font-weight: 700;
             line-height: 1.15;
             letter-spacing: -0.02em;
-            margin-bottom: 1rem;
+            margin-bottom: 1.15rem;
+            color: #fffdf9;
         }
 
-        .gradient-text {
-            background: linear-gradient(90deg, #60a5fa, #a78bfa, #38bdf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .showcase-desc {
-            color: var(--text-muted-custom);
-            font-size: 1rem;
-            line-height: 1.65;
+        .editorial-copy {
+            color: #d3ddd8;
+            font-size: 0.98rem;
+            line-height: 1.7;
             margin-bottom: 2rem;
         }
 
-        .feature-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1rem;
-        }
-
-        .feature-item {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 1rem;
-            padding: 1rem;
-            transition: transform 0.25s ease, border-color 0.25s ease;
-        }
-
-        .feature-item:hover {
-            transform: translateY(-3px);
-            border-color: rgba(96, 165, 250, 0.45);
-        }
-
-        .feature-item i {
-            font-size: 1.25rem;
-            color: #60a5fa;
-            display: inline-block;
-            margin-bottom: 0.45rem;
-        }
-
-        .feature-item h6 {
-            margin: 0 0 0.2rem;
-            font-size: 0.9rem;
-            font-weight: 700;
-            color: #f1f5f9;
-        }
-
-        .feature-item p {
+        .shelf-highlights {
+            list-style: none;
+            padding: 0;
             margin: 0;
-            font-size: 0.78rem;
-            color: var(--text-muted-custom);
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
         }
 
-        .showcase-footer {
-            position: relative;
-            z-index: 2;
-            color: rgba(148, 163, 184, 0.75);
-            font-size: 0.85rem;
+        .shelf-highlights li {
+            display: flex;
+            align-items: baseline;
+            gap: 0.85rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            font-size: 0.9rem;
+            color: #edf2ef;
         }
 
-        /* Panel Kanan: Form Login */
-        .form-panel {
-            position: relative;
+        .shelf-highlights .num {
+            font-family: "Fraunces", Georgia, serif;
+            font-weight: 700;
+            color: #e89b7e;
+            font-size: 1rem;
+        }
+
+        .editorial-foot {
+            font-size: 0.82rem;
+            color: #a8b9b0;
+        }
+
+        /* Kolom Kanan: Form Masuk */
+        .form-side {
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 2.5rem 1.5rem;
-            background: radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.12), transparent 40%), var(--bg-dark);
+            background-color: var(--paper-bg);
         }
 
-        .auth-box {
+        .form-card {
             width: 100%;
-            max-width: 420px;
-            background: rgba(17, 24, 39, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 1.5rem;
+            max-width: 410px;
+            background-color: var(--paper-elevated);
+            border: 1px solid var(--border-warm);
+            border-radius: 16px;
             padding: 2.25rem;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(16px);
+            box-shadow: 0 12px 28px -12px rgba(27, 36, 32, 0.12);
         }
 
-        .auth-header h2 {
-            font-weight: 700;
+        .form-title {
+            font-family: "Fraunces", Georgia, serif;
             font-size: 1.65rem;
-            margin-bottom: 0.35rem;
+            font-weight: 700;
+            color: var(--ink-primary);
+            margin-bottom: 0.3rem;
         }
 
-        .auth-header p {
-            color: var(--text-muted-custom);
-            font-size: 0.92rem;
-            margin-bottom: 1.75rem;
+        .form-subtitle {
+            color: var(--ink-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.6rem;
         }
 
-        .form-label {
-            font-size: 0.85rem;
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
             font-weight: 600;
-            color: #cbd5e1;
-            margin-bottom: 0.45rem;
+            color: var(--ink-primary);
+            margin-bottom: 0.4rem;
         }
 
-        .custom-input-group {
+        .field-wrap {
             position: relative;
+        }
+
+        .field-input {
+            width: 100%;
+            height: 46px;
+            padding: 0 2.75rem 0 0.95rem;
+            font-size: 0.94rem;
+            color: var(--ink-primary);
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-warm);
+            border-radius: 10px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .field-input.no-toggle {
+            padding-right: 0.95rem;
+        }
+
+        .field-input::placeholder {
+            color: #9ca6a0;
+        }
+
+        .field-input:focus {
+            outline: none;
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 0 3px rgba(31, 78, 70, 0.12);
+        }
+
+        .field-input.is-invalid-custom {
+            border-color: var(--danger-text);
+        }
+
+        .btn-eye {
+            position: absolute;
+            top: 50%;
+            right: 0.45rem;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: var(--ink-secondary);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .btn-eye:hover {
+            background-color: var(--paper-bg);
+            color: var(--ink-primary);
+        }
+
+        .form-meta {
             display: flex;
             align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1.4rem;
+            font-size: 0.84rem;
         }
 
-        .custom-input-group .input-icon {
-            position: absolute;
-            left: 1rem;
-            color: #64748b;
-            font-size: 1.05rem;
-            pointer-events: none;
-            transition: color 0.2s ease;
-        }
-
-        .custom-input {
-            width: 100%;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(148, 163, 184, 0.2);
-            border-radius: 0.85rem;
-            color: #f8fafc;
-            padding: 0.8rem 2.75rem 0.8rem 2.75rem;
-            font-size: 0.95rem;
-            transition: all 0.2s ease;
-        }
-
-        .custom-input.no-right-icon {
-            padding-right: 1rem;
-        }
-
-        .custom-input::placeholder {
-            color: #64748b;
-        }
-
-        .custom-input:focus {
-            outline: none;
-            border-color: var(--accent-primary);
-            background: rgba(15, 23, 42, 1);
-            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.18);
-        }
-
-        .custom-input:focus ~ .input-icon,
-        .custom-input-group:focus-within .input-icon {
-            color: #60a5fa;
-        }
-
-        .toggle-eye-btn {
-            position: absolute;
-            right: 0.65rem;
-            background: transparent;
-            border: none;
-            color: #94a3b8;
-            padding: 0.35rem 0.5rem;
-            border-radius: 0.5rem;
+        .check-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: var(--ink-secondary);
             cursor: pointer;
-            transition: color 0.2s ease, background 0.2s ease;
+            user-select: none;
         }
 
-        .toggle-eye-btn:hover {
-            color: #f8fafc;
-            background: rgba(255, 255, 255, 0.06);
+        .check-label input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--brand-primary);
+            cursor: pointer;
         }
 
-        .btn-gradient-login {
+        .btn-submit-main {
             width: 100%;
+            height: 48px;
             border: none;
-            border-radius: 0.85rem;
-            padding: 0.85rem 1.25rem;
+            border-radius: 10px;
+            background-color: var(--brand-primary);
+            color: #ffffff;
             font-weight: 700;
-            font-size: 0.98rem;
-            color: #fff;
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.45);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            box-shadow: 0 3px 0 #7e2e15;
+            transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
         }
 
-        .btn-gradient-login:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px -5px rgba(139, 92, 246, 0.5);
-            filter: brightness(1.06);
+        .btn-submit-main:hover {
+            background-color: var(--brand-primary-hover);
         }
 
-        .btn-gradient-login:active {
-            transform: translateY(0);
+        .btn-submit-main:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #7e2e15;
         }
 
-        .alert-custom-error {
-            background: rgba(239, 68, 68, 0.12);
-            border: 1px solid rgba(239, 68, 68, 0.35);
-            color: #fca5a5;
-            border-radius: 0.85rem;
-            padding: 0.85rem 1rem;
+        .btn-secondary-ghost {
+            margin-top: 0.75rem;
+            width: 100%;
+            height: 42px;
+            border: 1.5px solid var(--border-warm);
+            border-radius: 10px;
+            background-color: transparent;
+            color: var(--ink-secondary);
+            font-weight: 600;
             font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            cursor: pointer;
+            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .btn-secondary-ghost:hover {
+            border-color: var(--ink-secondary);
+            color: var(--ink-primary);
+            background-color: var(--paper-bg);
+        }
+
+        .error-box {
+            background-color: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger-text);
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.84rem;
             margin-bottom: 1.25rem;
         }
 
+        .card-note {
+            margin-top: 1.5rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--border-warm);
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+            text-align: center;
+        }
+
         @media (max-width: 991.98px) {
-            .login-container {
+            .login-layout {
                 grid-template-columns: 1fr;
             }
-            .showcase-panel {
+            .editorial-side {
                 padding: 2rem 1.5rem;
-                border-right: none;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             }
-            .feature-list {
-                grid-template-columns: 1fr 1fr;
+            .editorial-body {
+                margin: 1.5rem 0;
             }
         }
 
         @media (max-width: 575.98px) {
-            .feature-list {
-                grid-template-columns: 1fr;
-            }
-            .auth-box {
-                padding: 1.6rem;
-                border-radius: 1.25rem;
+            .form-card {
+                padding: 1.65rem 1.35rem;
+                border-radius: 14px;
             }
         }
     </style>
 </head>
 <body>
 
-<div class="login-container">
-    <!-- Panel Kiri -->
-    <aside class="showcase-panel">
-        <div class="grid-pattern"></div>
-
-        <div class="brand-badge">
-            <i class="bi bi-journal-bookmark-fill"></i>
+<div class="login-layout">
+    <aside class="editorial-side">
+        <a href="/" class="brand-mark">
+            <span class="brand-mark-box"><i class="bi bi-book"></i></span>
             <span>Perpustakaan Digital</span>
-        </div>
+        </a>
 
-        <div class="showcase-content my-4">
-            <h1 class="showcase-title">
-                Jelajahi Ribuan Buku &amp; Referensi <span class="gradient-text">Tanpa Batas</span>
-            </h1>
-            <p class="showcase-desc">
-                Akses koleksi e-book, jurnal, dan manajemen peminjaman dalam satu platform modern yang cepat dan terorganisir.
+        <div class="editorial-body">
+            <span class="editorial-kicker">Portal Anggota &amp; Pustakawan</span>
+            <h1 class="editorial-title">Satu tempat untuk membaca dan mengelola koleksi.</h1>
+            <p class="editorial-copy">
+                Masuk dengan akun terdaftar untuk memeriksa daftar pinjaman aktif, mencari buku referensi, dan melanjutkan bacaan Anda.
             </p>
 
-            <div class="feature-list">
-                <div class="feature-item">
-                    <i class="bi bi-lightning-charge-fill"></i>
-                    <h6>Akses Instan</h6>
-                    <p>Cari dan baca koleksi digital kapan saja.</p>
-                </div>
-                <div class="feature-item">
-                    <i class="bi bi-collection-fill"></i>
-                    <h6>Katalog Terstruktur</h6>
-                    <p>Kategori lengkap sesuai kebutuhan belajar.</p>
-                </div>
-                <div class="feature-item">
-                    <i class="bi bi-bookmark-check-fill"></i>
-                    <h6>Riwayat Terpantau</h6>
-                    <p>Pantau status pinjaman dengan mudah.</p>
-                </div>
-                <div class="feature-item">
-                    <i class="bi bi-shield-lock-fill"></i>
-                    <h6>Akun Terlindungi</h6>
-                    <p>Masuk aman dengan autentikasi sistem.</p>
-                </div>
-            </div>
+            <ul class="shelf-highlights">
+                <li>
+                    <span class="num">01</span>
+                    <span>Katalog buku &amp; e-book tersusun per subjek dan tahun terbit.</span>
+                </li>
+                <li>
+                    <span class="num">02</span>
+                    <span>Pengingat jatuh tempo dan status peminjaman tampil jelas.</span>
+                </li>
+                <li>
+                    <span class="num">03</span>
+                    <span>Akses cepat dari desktop maupun perangkat mobile.</span>
+                </li>
+            </ul>
         </div>
 
-        <div class="showcase-footer">
-            &copy; {{ date('Y') }} Perpustakaan Digital. Semua hak dilindungi.
+        <div class="editorial-foot">
+            &copy; {{ date('Y') }} Perpustakaan Digital
         </div>
     </aside>
 
-    <!-- Panel Kanan -->
-    <main class="form-panel">
-        <div class="auth-box">
-            <div class="auth-header">
-                <h2>Masuk ke Akun</h2>
-                <p>Masukkan email dan password Anda untuk melanjutkan.</p>
-            </div>
+    <main class="form-side">
+        <div class="form-card">
+            <h2 class="form-title">Masuk</h2>
+            <p class="form-subtitle">Gunakan email dan password akun perpustakaan Anda.</p>
 
             @if ($errors->any())
-                <div class="alert-custom-error">
-                    <div class="fw-semibold mb-1"><i class="bi bi-exclamation-circle-fill me-1"></i> Gagal Masuk</div>
+                <div class="error-box" role="alert">
+                    <div class="fw-bold mb-1">Periksa kembali data masuk:</div>
                     <ul class="mb-0 ps-3">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
@@ -382,49 +404,68 @@
                 </div>
             @endif
 
-            <form action="{{ route('login.post') }}" method="POST">
+            <form action="{{ route('login.post') }}" method="POST" id="loginForm">
                 @csrf
 
                 <div class="mb-3">
-                    <label for="email" class="form-label">Alamat Email</label>
-                    <div class="custom-input-group">
+                    <label for="email" class="field-label">Email</label>
+                    <div class="field-wrap">
                         <input
                             type="email"
                             id="email"
                             name="email"
                             value="{{ old('email') }}"
-                            class="custom-input no-right-icon @error('email') border-danger @enderror"
-                            placeholder="nama@perpustakaan.id"
+                            class="field-input no-toggle @error('email') is-invalid-custom @enderror"
+                            placeholder="nama@domain.com"
                             required
                             autofocus
                         >
-                        <i class="bi bi-envelope input-icon"></i>
                     </div>
                 </div>
 
-                <div class="mb-4">
-                    <label for="password" class="form-label">Password</label>
-                    <div class="custom-input-group">
+                <div class="mb-3">
+                    <label for="password" class="field-label">Password</label>
+                    <div class="field-wrap">
                         <input
                             type="password"
                             id="password"
                             name="password"
-                            class="custom-input @error('password') border-danger @enderror"
-                            placeholder="Masukkan password Anda"
+                            class="field-input @error('password') is-invalid-custom @enderror"
+                            placeholder="Masukkan password"
                             required
                         >
-                        <i class="bi bi-lock input-icon"></i>
-                        <button type="button" class="toggle-eye-btn" id="togglePassword" aria-label="Tampilkan atau sembunyikan password">
+                        <button
+                            type="button"
+                            class="btn-eye"
+                            id="togglePassword"
+                            aria-label="Tampilkan atau sembunyikan password"
+                        >
                             <i class="bi bi-eye" id="eyeIcon"></i>
                         </button>
                     </div>
                 </div>
 
-                <button type="submit" class="btn-gradient-login">
-                    <span>Masuk Sekarang</span>
-                    <i class="bi bi-arrow-right-short fs-5 align-middle ms-1"></i>
+                <div class="form-meta">
+                    <label class="check-label">
+                        <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                        <span>Ingat sesi saya</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-submit-main" id="submitBtn">
+                    <span>Masuk ke Sistem</span>
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+
+                <button type="button" class="btn-secondary-ghost" id="clearFormBtn">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    <span>Bersihkan Isian</span>
                 </button>
             </form>
+
+            <div class="card-note">
+                Mengalami kendala akun? Hubungi petugas perpustakaan setempat.
+            </div>
         </div>
     </main>
 </div>
@@ -434,12 +475,20 @@
         const toggleBtn = document.getElementById('togglePassword');
         const passwordInput = document.getElementById('password');
         const eyeIcon = document.getElementById('eyeIcon');
+        const clearBtn = document.getElementById('clearFormBtn');
+        const emailInput = document.getElementById('email');
 
         toggleBtn.addEventListener('click', function () {
-            const isHidden = passwordInput.getAttribute('type') === 'password';
-            passwordInput.setAttribute('type', isHidden ? 'text' : 'password');
-            eyeIcon.classList.toggle('bi-eye', !isHidden);
-            eyeIcon.classList.toggle('bi-eye-slash', isHidden);
+            const isPassword = passwordInput.type === 'password';
+            passwordInput.type = isPassword ? 'text' : 'password';
+            eyeIcon.classList.toggle('bi-eye', !isPassword);
+            eyeIcon.classList.toggle('bi-eye-slash', isPassword);
+        });
+
+        clearBtn.addEventListener('click', function () {
+            emailInput.value = '';
+            passwordInput.value = '';
+            emailInput.focus();
         });
     });
 </script>
