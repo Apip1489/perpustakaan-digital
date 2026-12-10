@@ -11,19 +11,21 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <style>
         :root {
-            --paper-bg: #f6f3ec;
-            --paper-elevated: #fffdf9;
-            --ink-primary: #1b2420;
-            --ink-secondary: #58635d;
-            --ink-muted: #7c8781;
-            --border-warm: #e2dbd0;
-            --brand-primary: #b84a27;       /* Terracotta / bata hangat */
-            --brand-primary-hover: #9c3c1e;
-            --brand-accent: #1f4e46;        /* Hijau pinus gelap */
-            --brand-accent-soft: #e6efe9;
-            --danger-bg: #fdf0ed;
-            --danger-border: #e5a99c;
-            --danger-text: #992915;
+            --bg-canvas: #f2f7f5;
+            --bg-surface: #ffffff;
+            --ink-main: #122620;
+            --ink-sub: #4c645c;
+            --ink-soft: #738a82;
+            --line-soft: #d5e3dd;
+            --green-dominant: #134e3a;
+            --green-medium: #1b6b50;
+            --accent-teal: #0f766e;
+            --accent-teal-hover: #115e59;
+            --accent-teal-press: #094440;
+            --accent-sky: #0369a1;
+            --danger-bg: #fef2f2;
+            --danger-border: #fca5a5;
+            --danger-text: #991b1b;
         }
 
         * {
@@ -33,8 +35,8 @@
         body {
             margin: 0;
             min-height: 100vh;
-            background-color: var(--paper-bg);
-            color: var(--ink-primary);
+            background-color: var(--bg-canvas);
+            color: var(--ink-main);
             font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
             -webkit-font-smoothing: antialiased;
         }
@@ -45,15 +47,14 @@
             grid-template-columns: 1.05fr 1fr;
         }
 
-        /* Kolom Kiri: Editorial / Ruang Baca */
+        /* Kolom Kiri: Dominan Hijau dengan Aksen Teal */
         .editorial-side {
-            background-color: var(--brand-accent);
-            color: #f4f1ea;
+            background-color: var(--green-dominant);
+            color: #f0fdf8;
             padding: 3rem 3.5rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            position: relative;
         }
 
         .brand-mark {
@@ -62,8 +63,7 @@
             gap: 0.65rem;
             font-weight: 700;
             font-size: 0.95rem;
-            letter-spacing: 0.01em;
-            color: #f4f1ea;
+            color: #f0fdf8;
             text-decoration: none;
         }
 
@@ -71,8 +71,8 @@
             width: 36px;
             height: 36px;
             border-radius: 8px;
-            background-color: var(--brand-primary);
-            color: #fff;
+            background-color: var(--accent-teal);
+            color: #ffffff;
             display: grid;
             place-items: center;
             font-size: 1.05rem;
@@ -89,7 +89,7 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: #d9b89c;
+            color: #6ee7b7;
             margin-bottom: 0.85rem;
         }
 
@@ -100,11 +100,11 @@
             line-height: 1.15;
             letter-spacing: -0.02em;
             margin-bottom: 1.15rem;
-            color: #fffdf9;
+            color: #ffffff;
         }
 
         .editorial-copy {
-            color: #d3ddd8;
+            color: #cce7dc;
             font-size: 0.98rem;
             line-height: 1.7;
             margin-bottom: 2rem;
@@ -114,7 +114,7 @@
             list-style: none;
             padding: 0;
             margin: 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
         }
 
         .shelf-highlights li {
@@ -122,21 +122,21 @@
             align-items: baseline;
             gap: 0.85rem;
             padding: 0.9rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
             font-size: 0.9rem;
-            color: #edf2ef;
+            color: #e6f6ef;
         }
 
         .shelf-highlights .num {
             font-family: "Fraunces", Georgia, serif;
             font-weight: 700;
-            color: #e89b7e;
+            color: #5eead4;
             font-size: 1rem;
         }
 
         .editorial-foot {
             font-size: 0.82rem;
-            color: #a8b9b0;
+            color: #9ec5b6;
         }
 
         /* Kolom Kanan: Form Masuk */
@@ -145,29 +145,30 @@
             align-items: center;
             justify-content: center;
             padding: 2.5rem 1.5rem;
-            background-color: var(--paper-bg);
+            background-color: var(--bg-canvas);
         }
 
         .form-card {
             width: 100%;
             max-width: 410px;
-            background-color: var(--paper-elevated);
-            border: 1px solid var(--border-warm);
+            background-color: var(--bg-surface);
+            border: 1px solid var(--line-soft);
+            border-top: 4px solid var(--green-medium);
             border-radius: 16px;
             padding: 2.25rem;
-            box-shadow: 0 12px 28px -12px rgba(27, 36, 32, 0.12);
+            box-shadow: 0 12px 28px -12px rgba(19, 78, 58, 0.14);
         }
 
         .form-title {
             font-family: "Fraunces", Georgia, serif;
             font-size: 1.65rem;
             font-weight: 700;
-            color: var(--ink-primary);
+            color: var(--ink-main);
             margin-bottom: 0.3rem;
         }
 
         .form-subtitle {
-            color: var(--ink-secondary);
+            color: var(--ink-sub);
             font-size: 0.9rem;
             margin-bottom: 1.6rem;
         }
@@ -176,7 +177,7 @@
             display: block;
             font-size: 0.82rem;
             font-weight: 600;
-            color: var(--ink-primary);
+            color: var(--ink-main);
             margin-bottom: 0.4rem;
         }
 
@@ -189,11 +190,11 @@
             height: 46px;
             padding: 0 2.75rem 0 0.95rem;
             font-size: 0.94rem;
-            color: var(--ink-primary);
-            background-color: #ffffff;
-            border: 1.5px solid var(--border-warm);
+            color: var(--ink-main);
+            background-color: #f9fcfb;
+            border: 1.5px solid var(--line-soft);
             border-radius: 10px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
         }
 
         .field-input.no-toggle {
@@ -201,13 +202,14 @@
         }
 
         .field-input::placeholder {
-            color: #9ca6a0;
+            color: #93aba2;
         }
 
         .field-input:focus {
             outline: none;
-            border-color: var(--brand-accent);
-            box-shadow: 0 0 0 3px rgba(31, 78, 70, 0.12);
+            background-color: #ffffff;
+            border-color: var(--accent-teal);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
         }
 
         .field-input.is-invalid-custom {
@@ -224,7 +226,7 @@
             border: none;
             border-radius: 7px;
             background: transparent;
-            color: var(--ink-secondary);
+            color: var(--ink-sub);
             display: grid;
             place-items: center;
             cursor: pointer;
@@ -232,8 +234,8 @@
         }
 
         .btn-eye:hover {
-            background-color: var(--paper-bg);
-            color: var(--ink-primary);
+            background-color: var(--bg-canvas);
+            color: var(--ink-main);
         }
 
         .form-meta {
@@ -249,7 +251,7 @@
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
-            color: var(--ink-secondary);
+            color: var(--ink-sub);
             cursor: pointer;
             user-select: none;
         }
@@ -257,7 +259,7 @@
         .check-label input[type="checkbox"] {
             width: 16px;
             height: 16px;
-            accent-color: var(--brand-primary);
+            accent-color: var(--accent-teal);
             cursor: pointer;
         }
 
@@ -266,7 +268,7 @@
             height: 48px;
             border: none;
             border-radius: 10px;
-            background-color: var(--brand-primary);
+            background-color: var(--accent-teal);
             color: #ffffff;
             font-weight: 700;
             font-size: 0.95rem;
@@ -275,27 +277,27 @@
             justify-content: center;
             gap: 0.45rem;
             cursor: pointer;
-            box-shadow: 0 3px 0 #7e2e15;
+            box-shadow: 0 3px 0 var(--accent-teal-press);
             transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
         }
 
         .btn-submit-main:hover {
-            background-color: var(--brand-primary-hover);
+            background-color: var(--accent-teal-hover);
         }
 
         .btn-submit-main:active {
             transform: translateY(2px);
-            box-shadow: 0 1px 0 #7e2e15;
+            box-shadow: 0 1px 0 var(--accent-teal-press);
         }
 
         .btn-secondary-ghost {
             margin-top: 0.75rem;
             width: 100%;
             height: 42px;
-            border: 1.5px solid var(--border-warm);
+            border: 1.5px solid var(--line-soft);
             border-radius: 10px;
             background-color: transparent;
-            color: var(--ink-secondary);
+            color: var(--accent-sky);
             font-weight: 600;
             font-size: 0.86rem;
             display: inline-flex;
@@ -303,13 +305,12 @@
             justify-content: center;
             gap: 0.4rem;
             cursor: pointer;
-            transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
         }
 
         .btn-secondary-ghost:hover {
-            border-color: var(--ink-secondary);
-            color: var(--ink-primary);
-            background-color: var(--paper-bg);
+            border-color: var(--accent-sky);
+            background-color: #f0f9ff;
         }
 
         .error-box {
@@ -325,9 +326,9 @@
         .card-note {
             margin-top: 1.5rem;
             padding-top: 1.1rem;
-            border-top: 1px solid var(--border-warm);
+            border-top: 1px solid var(--line-soft);
             font-size: 0.8rem;
-            color: var(--ink-muted);
+            color: var(--ink-soft);
             text-align: center;
         }
 
