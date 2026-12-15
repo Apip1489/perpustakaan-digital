@@ -41,7 +41,7 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('publishers', PublisherController::class)->except(['create', 'show', 'edit']);
         Route::resource('categories', CategoryController::class)->except(['create', 'show', 'edit']);
         Route::resource('shelves', RakBukuController::class)->except(['create', 'show', 'edit']);
-        Route::resource('copies', EksemplarBukuController::class)->except(['create', 'show', 'edit']);
+        Route::resource('copies', EksemplarBukuController::class)->except(['show', 'edit']);
         Route::resource('ebooks', EbookController::class)->only(['index', 'create', 'store', 'destroy']);
 
         Route::resource('members', MemberController::class);

@@ -30,6 +30,14 @@ class EksemplarBukuController extends Controller
         return view('copies.index', compact('copies', 'books', 'shelves'));
     }
 
+    public function create()
+    {
+        $books = Book::orderBy('judul')->get();
+        $shelves = RakBuku::orderBy('kode_rak')->get();
+
+        return view('copies.create', compact('books', 'shelves'));
+    }
+
     public function store(Request $request)
     {
         $data = $request->validate([

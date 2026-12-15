@@ -21,6 +21,8 @@
             --border-subtle: #e4e4e7;
             --accent: #14532d;
             --accent-hover: #166534;
+            --accent-soft: #dcfce7;
+            --accent-teal: #0f766e;
         }
 
         body {
@@ -103,6 +105,76 @@
             letter-spacing: 0.08em;
             color: #71717a;
             padding: 14px 12px 4px;
+        }
+
+        /* Topbar Brand & Role Indicator */
+        .brand-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            text-decoration: none;
+            color: var(--ink);
+            padding: 0.25rem 0.55rem 0.25rem 0.25rem;
+            border-radius: 8px;
+            transition: background-color 0.15s ease;
+        }
+
+        .brand-trigger:hover {
+            background-color: #eef6f0;
+            color: var(--ink);
+        }
+
+        .brand-logo-box {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background-color: var(--accent);
+            color: #ffffff;
+            display: grid;
+            place-items: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+            box-shadow: 0 2px 0 #0d381e;
+        }
+
+        .brand-text-wrap {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+        }
+
+        .brand-name {
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+
+        .page-sub-header {
+            font-size: 0.76rem;
+            color: var(--muted);
+        }
+
+        .role-badge-active {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.35rem 0.7rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: #f0fdf4;
+            color: var(--accent);
+            border: 1px solid #bbf7d0;
+        }
+
+        .role-chip {
+            padding: 0.12rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background-color: var(--accent-teal);
+            color: #ffffff;
         }
 
         /* Surface & Table */
@@ -414,6 +486,10 @@
                 <a href="{{ route('ebooks.index') }}" class="{{ request()->routeIs('ebooks.*') ? 'active' : '' }}"><i class="bi bi-file-earmark-pdf"></i><span>E-Book</span></a>
 
                 <div class="sidebar-heading">Sirkulasi</div>
+                
+                @if(auth()->user()->hasRole('Admin'))
+                <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}"><i class="bi bi-person-badge"></i><span>Data Petugas</span></a>
+                @endif
                 <a href="{{ route('members.index') }}" class="{{ request()->routeIs('members.*') ? 'active' : '' }}"><i class="bi bi-people"></i><span>Anggota</span></a>
                 <a href="{{ route('loans.index') }}" class="{{ request()->routeIs('loans.*') ? 'active' : '' }}"><i class="bi bi-arrow-up-right-square"></i><span>Peminjaman</span></a>
                 <a href="{{ route('returns.index') }}" class="{{ request()->routeIs('returns.*') ? 'active' : '' }}"><i class="bi bi-arrow-down-left-square"></i><span>Pengembalian</span></a>
@@ -426,10 +502,6 @@
                 <a href="{{ route('reports.fines') }}" class="{{ request()->routeIs('reports.fines') ? 'active' : '' }}"><i class="bi bi-file-text"></i><span>Laporan Denda</span></a>
                 @endif
 
-                @if(auth()->user()->hasRole('Admin'))
-                <div class="sidebar-heading">Sistem</div>
-                <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}"><i class="bi bi-person-badge"></i><span>Data Petugas</span></a>
-                @endif
 
                 @if(auth()->user()->hasRole('Anggota'))
                 <div class="sidebar-heading">Aktivitas Saya</div>
@@ -439,15 +511,29 @@
             @endauth
 
             <main class="@auth col-md-9 ms-sm-auto col-lg-10 px-md-4 @else col-12 container @endauth py-4">
-                <div class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pb-3 mb-4 border-bottom">
                     <div>
-                        <h5 class="mb-0 fw-bold">@yield('header', 'Perpustakaan Digital')</h5>
+                        <a href="{{ route('dashboard') }}" class="brand-trigger" title="Kembali ke Dashboard">
+                            <span class="brand-logo-box">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </span>
+                            <span class="brand-text-wrap">
+                                <span class="brand-name">Perpustakaan Digital</span>
+                                <span class="page-sub-header">@yield('header', 'Perpustakaan Digital')</span>
+                            </span>
+                        </a>
                     </div>
                     <div class="topbar-actions d-flex align-items-center gap-2">
                         @auth
-                        <span class="status-pill">
+                        @php
+                            $activeRole = auth()->user()->role->role ?? 'Anggota';
+                        @endphp
+                        <span class="role-badge-active" title="Role yang sedang digunakan">
                             <span class="status-dot bg-success"></span>
-                            {{ auth()->user()->nama }} · {{ auth()->user()->role->role }}
+                            <span>{{ auth()->user()->nama }}</span>
+                            <span class="role-chip">
+                                <i class="bi bi-shield-check me-1"></i>{{ $activeRole }}
+                            </span>
                         </span>
                         <form action="{{ route('logout') }}" method="POST" class="d-inline">
                             @csrf
@@ -456,6 +542,7 @@
                             </button>
                         </form>
                         @else
+                        <span class="status-pill text-secondary">Tamu</span>
                         <a href="{{ route('login') }}" class="btn btn-std btn-brand">Masuk</a>
                         @endauth
                     </div>

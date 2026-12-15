@@ -3,24 +3,10 @@
 @section('header', 'Rak Buku')
 
 @section('content')
-<div class="panel p-3 mb-3">
-    <form action="{{ route('shelves.store') }}" method="POST" class="row g-2 align-items-center">
-        @csrf
-        <div class="col-md-2">
-            <input type="text" name="kode_rak" class="form-control" placeholder="Kode (RAK-A1)" required>
-        </div>
-        <div class="col-md-4">
-            <input type="text" name="nama_rak" class="form-control" placeholder="Nama rak..." required>
-        </div>
-        <div class="col-md-4">
-            <input type="text" name="deskripsi_lokasi" class="form-control" placeholder="Lokasi (Lantai / Lorong)">
-        </div>
-        <div class="col-md-2 d-grid">
-            <button type="submit" class="btn btn-std btn-brand">
-                <i class="bi bi-plus-lg"></i><span>Tambah</span>
-            </button>
-        </div>
-    </form>
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-std btn-brand" data-bs-toggle="modal" data-bs-target="#modalCreateShelf">
+        <i class="bi bi-plus-lg"></i><span>Tambah Rak</span>
+    </button>
 </div>
 
 <div class="panel overflow-hidden">
@@ -51,9 +37,7 @@
                     <td>
                         <input type="text" form="update-shelf-{{ $shelf->id }}" name="deskripsi_lokasi" value="{{ $shelf->deskripsi_lokasi }}" class="form-control" style="height:32px;">
                     </td>
-                    <td>
-                        <span class="status-pill">{{ $shelf->copies_count }} eks</span>
-                    </td>
+                    <td><span class="status-pill">{{ $shelf->copies_count }} eks</span></td>
                     <td>
                         <div class="d-flex justify-content-end gap-1">
                             <button type="submit" form="update-shelf-{{ $shelf->id }}" class="btn btn-action btn-ghost-warn" title="Simpan perubahan">
@@ -77,4 +61,39 @@
     </div>
 </div>
 <div class="mt-3">{{ $shelves->links() }}</div>
+
+{{-- Modal Tambah Rak --}}
+<div class="modal fade" id="modalCreateShelf" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold">Tambah Rak Buku</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('shelves.store') }}" method="POST">
+                @csrf
+                <div class="modal-body vstack gap-3">
+                    <div>
+                        <label class="form-label small text-muted">Kode Rak</label>
+                        <input type="text" name="kode_rak" class="form-control" placeholder="Contoh: RAK-A1" required>
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted">Nama Rak</label>
+                        <input type="text" name="nama_rak" class="form-control" placeholder="Nama rak..." required>
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted">Deskripsi Lokasi</label>
+                        <input type="text" name="deskripsi_lokasi" class="form-control" placeholder="Lantai / Lorong">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-std btn-ghost" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-std btn-brand">
+                        <i class="bi bi-check-lg"></i><span>Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection

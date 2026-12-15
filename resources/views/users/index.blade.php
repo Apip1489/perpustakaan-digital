@@ -3,30 +3,10 @@
 @section('header', 'Data Petugas')
 
 @section('content')
-<div class="panel p-3 mb-3">
-    <form action="{{ route('users.store') }}" method="POST" class="row g-2 align-items-center">
-        @csrf
-        <div class="col-md-4">
-            <input type="text" name="nama" class="form-control" placeholder="Nama lengkap petugas..." required>
-        </div>
-        <div class="col-md-3">
-            <input type="email" name="email" class="form-control" placeholder="Email petugas..." required>
-        </div>
-        <div class="col-md-3">
-            <input type="password" name="password" class="form-control" placeholder="Password..." required>
-        </div>
-        <div class="col-md-1">
-            <select name="status" class="form-select" required>
-                <option value="active">active</option>
-                <option value="inactive">inactive</option>
-            </select>
-        </div>
-        <div class="col-md-1 d-grid">
-            <button type="submit" class="btn btn-std btn-brand" title="Tambah petugas">
-                <i class="bi bi-plus-lg"></i>
-            </button>
-        </div>
-    </form>
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-std btn-brand" data-bs-toggle="modal" data-bs-target="#modalCreatePetugas">
+        <i class="bi bi-plus-lg"></i><span>Tambah Petugas</span>
+    </button>
 </div>
 
 <div class="panel overflow-hidden">
@@ -90,4 +70,46 @@
     </div>
 </div>
 <div class="mt-3">{{ $users->links() }}</div>
+
+{{-- Modal Tambah Petugas --}}
+<div class="modal fade" id="modalCreatePetugas" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold">Tambah Petugas</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ route('users.store') }}" method="POST">
+                @csrf
+                <div class="modal-body vstack gap-3">
+                    <div>
+                        <label class="form-label small text-muted">Nama Lengkap</label>
+                        <input type="text" name="nama" class="form-control" placeholder="Nama lengkap petugas..." required>
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Email petugas..." required>
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted">Password</label>
+                        <input type="password" name="password" class="form-control" placeholder="Minimal 6 karakter..." required>
+                    </div>
+                    <div>
+                        <label class="form-label small text-muted">Status</label>
+                        <select name="status" class="form-select" required>
+                            <option value="active">active</option>
+                            <option value="inactive">inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-std btn-ghost" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-std btn-brand">
+                        <i class="bi bi-check-lg"></i><span>Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection

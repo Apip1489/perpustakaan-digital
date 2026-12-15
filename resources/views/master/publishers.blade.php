@@ -3,14 +3,10 @@
 @section('header', 'Penerbit')
 
 @section('content')
-<div class="panel p-3 mb-3">
-    <form action="{{ route('publishers.store') }}" method="POST" class="d-flex gap-2">
-        @csrf
-        <input type="text" name="nama_penerbit" class="form-control" placeholder="Tambah nama penerbit baru..." required>
-        <button type="submit" class="btn btn-std btn-brand">
-            <i class="bi bi-plus-lg"></i><span>Tambah</span>
-        </button>
-    </form>
+<div class="d-flex justify-content-end mb-3">
+    <button type="button" class="btn btn-std btn-brand" data-bs-toggle="modal" data-bs-target="#modalCreatePublisher">
+        <i class="bi bi-plus-lg"></i><span>Tambah Penerbit</span>
+    </button>
 </div>
 
 <div class="panel overflow-hidden">
@@ -38,11 +34,7 @@
                         <button type="submit" form="update-pub-{{ $publisher->id }}" class="btn btn-action btn-ghost-warn" title="Simpan perubahan">
                             <i class="bi bi-check-lg"></i>
                         </button>
-                        <form action="{{ route('publishers.destroy', $publisher) }}"
-                            method="POST"
-                            class="form-delete"
-                            data-label="Data Penerbit"
-                            data-name="{{ $publisher->nama_penerbit }}">
+                        <form action="{{ route('publishers.destroy', $publisher) }}" method="POST" onsubmit="return confirm('Hapus penerbit ini?')">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-action btn-ghost-danger" title="Hapus penerbit">
@@ -53,12 +45,34 @@
                 </td>
             </tr>
             @empty
-            <tr>
-                <td colspan="3" class="text-center text-muted py-4">Belum ada data penerbit.</td>
-            </tr>
+            <tr><td colspan="3" class="text-center text-muted py-4">Belum ada data penerbit.</td></tr>
             @endforelse
         </tbody>
     </table>
 </div>
 <div class="mt-3">{{ $publishers->links() }}</div>
+
+<div class="modal fade" id="modalCreatePublisher" tabindex="-1" aria-labelledby="modalCreatePublisherLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold" id="modalCreatePublisherLabel">Tambah Penerbit</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+            </div>
+            <form action="{{ route('publishers.store') }}" method="POST">
+                @csrf
+                <div class="modal-body">
+                    <label class="form-label small text-muted">Nama Penerbit</label>
+                    <input type="text" name="nama_penerbit" class="form-control" placeholder="Masukkan nama penerbit..." required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-std btn-ghost" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-std btn-brand">
+                        <i class="bi bi-check-lg"></i><span>Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
