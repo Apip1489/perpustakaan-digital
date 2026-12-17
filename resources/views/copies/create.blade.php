@@ -35,7 +35,7 @@
                     <select name="buku_id" class="form-select" required>
                         <option value="">-- Pilih Buku --</option>
                         @foreach($books as $book)
-                            <option value="{{ $book->id }}" @selected(old('buku_id') == $book->id)>{{ $book->judul }}</option>
+                        <option value="{{ $book->id }}" @selected(request('buku_id', old('buku_id'))==$book->id)>{{ $book->judul }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -44,7 +44,7 @@
                     <select name="rak_id" class="form-select" required>
                         <option value="">-- Pilih Rak --</option>
                         @foreach($shelves as $shelf)
-                            <option value="{{ $shelf->id }}" @selected(old('rak_id') == $shelf->id)>{{ $shelf->kode_rak }}</option>
+                        <option value="{{ $shelf->id }}" @selected(old('rak_id')==$shelf->id)>{{ $shelf->kode_rak }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -67,8 +67,8 @@
                 <div class="col-md-3">
                     <label class="form-label small text-muted">Metode</label>
                     <select name="mode" id="bulkModeSelect" class="form-select" required>
-                        <option value="sequence" @selected(old('mode', 'sequence') === 'sequence')>Urutan Otomatis</option>
-                        <option value="manual" @selected(old('mode') === 'manual')>Daftar Manual</option>
+                        <option value="sequence" @selected(old('mode', 'sequence' )==='sequence' )>Urutan Otomatis</option>
+                        <option value="manual" @selected(old('mode')==='manual' )>Daftar Manual</option>
                     </select>
                 </div>
 
@@ -117,7 +117,7 @@
                     <select name="buku_id" class="form-select" required>
                         <option value="">-- Pilih Buku --</option>
                         @foreach($books as $book)
-                            <option value="{{ $book->id }}">{{ $book->judul }}</option>
+                        <option value="{{ $book->id }}">{{ $book->judul }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -126,7 +126,7 @@
                     <select name="rak_id" class="form-select" required>
                         <option value="">-- Pilih Rak --</option>
                         @foreach($shelves as $shelf)
-                            <option value="{{ $shelf->id }}">{{ $shelf->kode_rak }}</option>
+                        <option value="{{ $shelf->id }}">{{ $shelf->kode_rak }}</option>
                         @endforeach
                     </select>
                 </div>
@@ -163,18 +163,18 @@
 
 @push('scripts')
 <script>
-document.addEventListener('DOMContentLoaded', function () {
-    const modeSelect = document.getElementById('bulkModeSelect');
-    const sequenceFields = document.getElementById('sequenceFields');
-    const manualFields = document.getElementById('manualFields');
+    document.addEventListener('DOMContentLoaded', function() {
+        const modeSelect = document.getElementById('bulkModeSelect');
+        const sequenceFields = document.getElementById('sequenceFields');
+        const manualFields = document.getElementById('manualFields');
 
-    function syncMode() {
-        sequenceFields.classList.toggle('d-none', modeSelect.value !== 'sequence');
-        manualFields.classList.toggle('d-none', modeSelect.value === 'sequence');
-    }
+        function syncMode() {
+            sequenceFields.classList.toggle('d-none', modeSelect.value !== 'sequence');
+            manualFields.classList.toggle('d-none', modeSelect.value === 'sequence');
+        }
 
-    modeSelect.addEventListener('change', syncMode);
-    syncMode();
-});
+        modeSelect.addEventListener('change', syncMode);
+        syncMode();
+    });
 </script>
 @endpush

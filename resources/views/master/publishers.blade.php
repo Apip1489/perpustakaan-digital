@@ -10,7 +10,7 @@
 </div>
 
 <div class="panel overflow-hidden">
-    <table class="table table-hover align-middle mb-0 datatable">
+    <table class="table table-hover align-middle mb-0">
         <thead>
             <tr>
                 <th width="60">#</th>
@@ -22,17 +22,17 @@
             @forelse($publishers as $idx => $publisher)
             <tr>
                 <td class="text-muted">{{ $publishers->firstItem() + $idx }}</td>
-                <td>
-                    <form id="update-pub-{{ $publisher->id }}" action="{{ route('publishers.update', $publisher) }}" method="POST">
-                        @csrf
-                        @method('PUT')
-                        <input type="text" name="nama_penerbit" value="{{ $publisher->nama_penerbit }}" class="form-control" style="height:32px;" required>
-                    </form>
-                </td>
+                <td class="fw-medium">{{ $publisher->nama_penerbit }}</td>
                 <td>
                     <div class="d-flex justify-content-end gap-1">
-                        <button type="submit" form="update-pub-{{ $publisher->id }}" class="btn btn-action btn-ghost-warn" title="Simpan perubahan">
-                            <i class="bi bi-check-lg"></i>
+                        <button type="button"
+                                class="btn btn-action btn-ghost-warn btn-edit-publisher"
+                                data-bs-toggle="modal"
+                                data-bs-target="#modalEditPublisher"
+                                data-url="{{ route('publishers.update', $publisher) }}"
+                                data-nama="{{ $publisher->nama_penerbit }}"
+                                title="Edit penerbit">
+                            <i class="bi bi-pencil"></i>
                         </button>
                         <form action="{{ route('publishers.destroy', $publisher) }}" method="POST" onsubmit="return confirm('Hapus penerbit ini?')">
                             @csrf
@@ -52,12 +52,13 @@
 </div>
 <div class="mt-3">{{ $publishers->links() }}</div>
 
-<div class="modal fade" id="modalCreatePublisher" tabindex="-1" aria-labelledby="modalCreatePublisherLabel" aria-hidden="true">
+{{-- Modal Tambah Penerbit --}}
+<div class="modal fade" id="modalCreatePublisher" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-sm">
             <div class="modal-header">
-                <h6 class="modal-title fw-bold" id="modalCreatePublisherLabel">Tambah Penerbit</h6>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                <h6 class="modal-title fw-bold">Tambah Penerbit</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <form action="{{ route('publishers.store') }}" method="POST">
                 @csrf
@@ -75,4 +76,46 @@
         </div>
     </div>
 </div>
+
+{{-- Modal Edit Penerbit --}}
+<div class="modal fade" id="modalEditPublisher" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-sm">
+            <div class="modal-header">
+                <h6 class="modal-title fw-bold">Edit Penerbit</h6>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formEditPublisher" method="POST">
+                @csrf
+                @method('PUT')
+                <div class="modal-body">
+                    <label class="form-label small text-muted">Nama Penerbit</label>
+                    <input type="text" name="nama_penerbit" id="editPublisherNama" class="form-control" required>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-std btn-ghost" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-std btn-brand">
+                        <i class="bi bi-check-lg"></i><span>Simpan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('formEditPublisher');
+    const namaInput = document.getElementById('editPublisherNama');
+
+    document.querySelectorAll('.btn-edit-publisher').forEach(btn => {
+        btn.addEventListener('click', () => {
+            form.action = btn.dataset.url;
+            namaInput.value = btn.dataset.nama || '';
+        });
+    });
+});
+</script>
+@endpush

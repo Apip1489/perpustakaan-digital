@@ -58,14 +58,16 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/returns', [ReportController::class, 'returns'])->name('returns');
             Route::get('/fines', [ReportController::class, 'fines'])->name('fines');
         });
+
+        // Halaman Eksemplar per Buku (seperti halaman show)
+        Route::get('/books/{book}/copies', [EksemplarBukuController::class, 'byBook'])->name('books.copies');
+
+        // Aksi Bulk & CRUD Eksemplar
+        Route::post('/copies/bulk-store', [EksemplarBukuController::class, 'bulkStore'])->name('copies.bulk-store');
+        Route::put('/copies/bulk-update', [EksemplarBukuController::class, 'bulkUpdate'])->name('copies.bulk-update');
+        Route::delete('/copies/bulk-destroy', [EksemplarBukuController::class, 'bulkDestroy'])->name('copies.bulk-destroy');
+        Route::resource('copies', EksemplarBukuController::class)->only(['store', 'update', 'destroy']);
     });
-
-    // Bulk Eksemplar Buku (letakkan sebelum Route::resource('copies', ...))
-    Route::post('/copies/bulk-store', [EksemplarBukuController::class, 'bulkStore'])->name('copies.bulk-store');
-    Route::put('/copies/bulk-update', [EksemplarBukuController::class, 'bulkUpdate'])->name('copies.bulk-update');
-    Route::delete('/copies/bulk-destroy', [EksemplarBukuController::class, 'bulkDestroy'])->name('copies.bulk-destroy');
-
-    Route::resource('copies', EksemplarBukuController::class)->except(['create', 'show', 'edit']);
 
     // Hak Akses Khusus Admin
     Route::middleware(['role:Admin'])->group(function () {

@@ -6,6 +6,7 @@ use App\Models\Author;
 use App\Models\Book;
 use App\Models\Category;
 use App\Models\Publisher;
+use App\Models\RakBuku;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -14,14 +15,32 @@ class BookController extends Controller
 {
     public function index(Request $request)
     {
-        $books = Book::with(['publisher', 'authors', 'categories'])
-            ->when($request->q, fn($q, $s) => $q->where('judul', 'like', "%{$s}%")->orWhere('isbn', 'like', "%{$s}%"))
-            ->latest()
-            ->paginate(15);
+        $books = Book::with(['publisher', 'authors', 'categories', 'copies.shelf'])
+            ->withCount([
+                'copies as total_stok',
+                'copies as stok_tersedia' => fn($q) => $q->where('status', 'tersedia'),
+            ])
+            ->when($request->q, function ($query, $search) {
+                $query->where('judul', 'like', "%{$search}%")
+                    ->orWhere('isbn', 'like', "%{$search}%");
+            })
+            ->orderByDesc('id')
+            ->paginate(15)
+            ->withQueryString();
 
-        return view('books.index', compact('books'));
+        $publishers = Publisher::orderBy('nama_penerbit')->get();
+        $authors = Author::orderBy('nama_penulis')->get();
+        $categories = Category::orderBy('nama_kategori')->get();
+        $shelves = RakBuku::orderBy('kode_rak')->get();
+
+        return view('books.index', compact(
+            'books',
+            'publishers',
+            'authors',
+            'categories',
+            'shelves'
+        ));
     }
-
     public function create()
     {
         return view('books.form', [

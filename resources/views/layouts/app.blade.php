@@ -482,11 +482,10 @@
                 <a href="{{ route('publishers.index') }}" class="{{ request()->routeIs('publishers.*') ? 'active' : '' }}"><i class="bi bi-building"></i><span>Penerbit</span></a>
                 <a href="{{ route('categories.index') }}" class="{{ request()->routeIs('categories.*') ? 'active' : '' }}"><i class="bi bi-tag"></i><span>Kategori</span></a>
                 <a href="{{ route('shelves.index') }}" class="{{ request()->routeIs('shelves.*') ? 'active' : '' }}"><i class="bi bi-bookshelf"></i><span>Rak Buku</span></a>
-                <a href="{{ route('copies.index') }}" class="{{ request()->routeIs('copies.*') ? 'active' : '' }}"><i class="bi bi-upc-scan"></i><span>Eksemplar</span></a>
                 <a href="{{ route('ebooks.index') }}" class="{{ request()->routeIs('ebooks.*') ? 'active' : '' }}"><i class="bi bi-file-earmark-pdf"></i><span>E-Book</span></a>
 
                 <div class="sidebar-heading">Sirkulasi</div>
-                
+
                 @if(auth()->user()->hasRole('Admin'))
                 <a href="{{ route('users.index') }}" class="{{ request()->routeIs('users.*') ? 'active' : '' }}"><i class="bi bi-person-badge"></i><span>Data Petugas</span></a>
                 @endif
@@ -526,7 +525,7 @@
                     <div class="topbar-actions d-flex align-items-center gap-2">
                         @auth
                         @php
-                            $activeRole = auth()->user()->role->role ?? 'Anggota';
+                        $activeRole = auth()->user()->role->role ?? 'Anggota';
                         @endphp
                         <span class="role-badge-active" title="Role yang sedang digunakan">
                             <span class="status-dot bg-success"></span>
@@ -592,6 +591,39 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     <script>
+        function setFormSubmittingState(form, isSubmitting) {
+            if (!form) return;
+
+            if (isSubmitting) {
+                form.dataset.submitting = 'true';
+            } else {
+                delete form.dataset.submitting;
+                delete form.dataset.swalPending;
+            }
+
+            const buttons = new Set(form.querySelectorAll('button[type="submit"], input[type="submit"]'));
+            if (form.id) {
+                document.querySelectorAll(`button[type="submit"][form="${form.id}"], input[type="submit"][form="${form.id}"]`)
+                    .forEach(btn => buttons.add(btn));
+            }
+
+            buttons.forEach(btn => {
+                if (isSubmitting) {
+                    if (btn.dataset.originalHtml === undefined && btn.tagName === 'BUTTON') {
+                        btn.dataset.originalHtml = btn.innerHTML;
+                    }
+                    btn.disabled = true;
+                    btn.classList.add('disabled');
+                } else {
+                    btn.disabled = false;
+                    btn.classList.remove('disabled');
+                    if (btn.dataset.originalHtml !== undefined && btn.tagName === 'BUTTON') {
+                        btn.innerHTML = btn.dataset.originalHtml;
+                    }
+                }
+            });
+        }
+
         $(function() {
             $('.datatable').each(function() {
                 if (!$.fn.DataTable.isDataTable(this)) {
@@ -628,10 +660,32 @@
                 }
             });
 
+            // Cegah double-submit pada form non-hapus (klik berulang / tekan Enter)
+            $(document).on('submit', 'form:not(.form-delete):not([data-confirm-delete])', function(e) {
+                const form = this;
+
+                if (form.dataset.submitting === 'true') {
+                    e.preventDefault();
+                    return false;
+                }
+
+                if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                    return true;
+                }
+
+                setFormSubmittingState(form, true);
+            });
+
             // Konfirmasi hapus global menggunakan SweetAlert2 dengan jenis & nama data
             $(document).on('submit', 'form.form-delete, form[data-confirm-delete]', function(e) {
+                if (this.dataset.submitting === 'true') {
+                    e.preventDefault();
+                    return false;
+                }
+
                 if (this.dataset.swalConfirmed === 'true') {
                     this.dataset.swalConfirmed = 'false';
+                    setFormSubmittingState(this, true);
                     return true;
                 }
 
@@ -639,6 +693,7 @@
                 e.stopImmediatePropagation();
 
                 const form = this;
+                form.dataset.swalPending = 'true';
                 const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
 
                 const rawName =
@@ -685,12 +740,23 @@
                 }).then((result) => {
                     if (result.isConfirmed) {
                         form.dataset.swalConfirmed = 'true';
+                        setFormSubmittingState(form, true);
                         form.submit();
+                    } else {
+                        setFormSubmittingState(form, false);
                     }
                 });
             });
         });
+
+        // Pulihkan tombol jika pengguna kembali lewat tombol Back browser
+        window.addEventListener('pageshow', function() {
+            document.querySelectorAll('form[data-submitting="true"], form[data-swal-pending="true"]').forEach(form => {
+                setFormSubmittingState(form, false);
+            });
+        });
     </script>
+
 
     @stack('scripts')
 

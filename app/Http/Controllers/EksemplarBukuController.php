@@ -187,4 +187,22 @@ class EksemplarBukuController extends Controller
 
         return back()->with('success', "{$deleted} eksemplar berhasil dihapus secara massal.");
     }
+
+    public function byBook(Request $request, Book $book)
+    {
+        $book->load(['publisher', 'authors', 'categories']);
+
+        $copies = EksemplarBuku::with('shelf')
+            ->where('buku_id', $book->id)
+            ->when($request->q, fn($q, $search) => $q->where('kode_barcode', 'like', "%{$search}%"))
+            ->when($request->rak_id, fn($q, $rakId) => $q->where('rak_id', $rakId))
+            ->when($request->status, fn($q, $status) => $q->where('status', $status))
+            ->orderByDesc('id')
+            ->paginate(20)
+            ->withQueryString();
+
+        $shelves = RakBuku::orderBy('kode_rak')->get();
+
+        return view('copies.by_book', compact('book', 'copies', 'shelves'));
+    }
 }
