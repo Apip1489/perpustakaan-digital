@@ -10,7 +10,7 @@
 </div>
 
 <div class="panel overflow-hidden">
-    <table class="table table-hover align-middle mb-0">
+    <table class="table table-hover align-middle mb-0 datatable">
         <thead>
             <tr>
                 <th width="60">#</th>
@@ -60,10 +60,10 @@
                 <h6 class="modal-title fw-bold">Tambah Kategori</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="{{ route('categories.store') }}" method="POST">
+            <form action="{{ route('categories.store') }}" method="POST" novalidate>
                 @csrf
                 <div class="modal-body">
-                    <label class="form-label small text-muted">Nama Kategori</label>
+                    <label class="form-label small text-muted">Nama Kategori <span class="text-danger">*</span></label>
                     <input type="text" name="nama_kategori" class="form-control" placeholder="Masukkan nama kategori..." required>
                 </div>
                 <div class="modal-footer">

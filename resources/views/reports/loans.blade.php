@@ -21,35 +21,37 @@
 </div>
 
 <div class="card shadow-sm">
-    <div class="table-responsive">
-        <table class="table table-bordered align-middle mb-0">
-            <thead class="table-light">
-                <tr>
-                    <th>#</th>
-                    <th>Kode Transaksi</th>
-                    <th>Peminjam</th>
-                    <th>Judul Buku</th>
-                    <th>Tgl Pinjam</th>
-                    <th>Batas Kembali</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse($loans as $i => $loan)
-                <tr>
-                    <td>{{ $i + 1 }}</td>
-                    <td><code>{{ $loan->kode_transaksi }}</code></td>
-                    <td>{{ $loan->user->nama ?? '-' }}</td>
-                    <td>{{ $loan->book->judul ?? '-' }}</td>
-                    <td>{{ $loan->tgl_pinjam->format('d/m/Y') }}</td>
-                    <td>{{ $loan->tgl_batas_kembali->format('d/m/Y') }}</td>
-                    <td>{{ strtoupper($loan->status) }}</td>
-                </tr>
-                @empty
-                <tr><td colspan="7" class="text-center text-muted">Tidak ada data peminjaman pada rentang tanggal ini.</td></tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
+    @if($loans->isEmpty())
+        <div class="card-body text-center text-muted py-4">Tidak ada data peminjaman pada rentang tanggal ini.</div>
+    @else
+        <div class="table-responsive">
+            <table class="table table-bordered align-middle mb-0 datatable">
+                <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Kode Transaksi</th>
+                        <th>Peminjam</th>
+                        <th>Judul Buku</th>
+                        <th>Tgl Pinjam</th>
+                        <th>Batas Kembali</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach($loans as $i => $loan)
+                    <tr>
+                        <td>{{ $i + 1 }}</td>
+                        <td><code>{{ $loan->kode_transaksi }}</code></td>
+                        <td>{{ $loan->user->nama ?? '-' }}</td>
+                        <td>{{ $loan->book->judul ?? '-' }}</td>
+                        <td>{{ $loan->tgl_pinjam->format('d/m/Y') }}</td>
+                        <td>{{ $loan->tgl_batas_kembali->format('d/m/Y') }}</td>
+                        <td>{{ strtoupper($loan->status) }}</td>
+                    </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
+    @endif
 </div>
 @endsection

@@ -61,10 +61,10 @@
                 <h6 class="modal-title fw-bold">Tambah Penulis</h6>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
-            <form action="{{ route('authors.store') }}" method="POST">
+            <form action="{{ route('authors.store') }}" method="POST" novalidate>
                 @csrf
                 <div class="modal-body">
-                    <label class="form-label small text-muted">Nama Penulis</label>
+                    <label class="form-label small text-muted">Nama Penulis <span class="text-danger">*</span></label>
                     <input type="text" name="nama_penulis" class="form-control" placeholder="Masukkan nama penulis..." required autofocus>
                 </div>
                 <div class="modal-footer">

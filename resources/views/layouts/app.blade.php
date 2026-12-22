@@ -624,6 +624,110 @@
             });
         }
 
+        function getFieldLabel(field) {
+            if (field.dataset && field.dataset.label) {
+                return field.dataset.label.trim();
+            }
+
+            const container = field.closest('.mb-3, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-8, .col-md-12, .col-12, div');
+            const label = container ? container.querySelector('label.form-label, label') : null;
+            if (label) {
+                return label.textContent.replace('*', '').trim();
+            }
+
+            return field.getAttribute('name') || 'Kolom';
+        }
+
+        function isFieldEmpty(field) {
+            if (field.disabled) return false;
+
+            if (field.tagName === 'SELECT' && field.multiple) {
+                return Array.from(field.selectedOptions).length === 0;
+            }
+
+            if (field.type === 'checkbox' || field.type === 'radio') {
+                const form = field.form || document;
+                const group = form.querySelectorAll(`[name="${CSS.escape(field.name)}"]`);
+                if (group.length > 1) {
+                    return !Array.from(group).some(el => el.checked);
+                }
+                return !field.checked;
+            }
+
+            if (field.type === 'file') {
+                return !field.files || field.files.length === 0;
+            }
+
+            return String(field.value ?? '').trim() === '';
+        }
+
+        function shouldUseInlineValidation(form) {
+            return Boolean(
+                form.closest('.modal') ||
+                form.hasAttribute('novalidate') ||
+                form.matches('[data-inline-validate="true"]')
+            );
+        }
+
+        function showInlineError(field, message) {
+            field.classList.add('is-invalid');
+            const parent = field.parentElement;
+            if (!parent) return;
+
+            let errorEl = parent.querySelector('.inline-error-msg');
+            if (!errorEl) {
+                errorEl = document.createElement('div');
+                errorEl.className = 'invalid-feedback d-block inline-error-msg small mt-1';
+                field.insertAdjacentElement('afterend', errorEl);
+            }
+            errorEl.textContent = message;
+        }
+
+        function removeInlineError(field) {
+            field.classList.remove('is-invalid');
+            const parent = field.parentElement;
+            if (!parent) return;
+
+            const errorEl = parent.querySelector('.inline-error-msg');
+            if (errorEl) errorEl.remove();
+        }
+
+        function clearInlineValidation(form) {
+            if (!form) return;
+            form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+            form.querySelectorAll('.inline-error-msg').forEach(el => el.remove());
+        }
+
+        function validateFormInline(form) {
+            const fields = Array.from(form.querySelectorAll('[required], [data-required="true"]'));
+            let firstInvalid = null;
+            let isValid = true;
+
+            fields.forEach(field => {
+                if (field.offsetParent === null && field.type !== 'hidden') {
+                    removeInlineError(field);
+                    return;
+                }
+
+                if (isFieldEmpty(field)) {
+                    const labelText = getFieldLabel(field);
+                    showInlineError(field, `${labelText} wajib diisi.`);
+                    if (!firstInvalid) {
+                        firstInvalid = field;
+                    }
+                    isValid = false;
+                } else {
+                    removeInlineError(field);
+                }
+            });
+
+            if (!isValid && firstInvalid && typeof firstInvalid.focus === 'function') {
+                firstInvalid.focus();
+            }
+
+            return isValid;
+        }
+
         $(function() {
             $('.datatable').each(function() {
                 if (!$.fn.DataTable.isDataTable(this)) {
@@ -649,6 +753,11 @@
                 }
             });
 
+            // Nonaktifkan tooltip bawaan browser pada form modal agar error tampil inline di bawah input
+            $('.modal form').each(function() {
+                this.setAttribute('novalidate', 'novalidate');
+            });
+
             // Bersihkan onsubmit="return confirm(...)" lama agar tidak memunculkan pop-up Chrome
             $('form').each(function() {
                 const hasDeleteMethod = $(this).find('input[name="_method"][value="DELETE"]').length > 0;
@@ -660,7 +769,7 @@
                 }
             });
 
-            // Cegah double-submit pada form non-hapus (klik berulang / tekan Enter)
+            // Cegah double-submit & tampilkan pesan error inline di bawah setiap input wajib yang kosong
             $(document).on('submit', 'form:not(.form-delete):not([data-confirm-delete])', function(e) {
                 const form = this;
 
@@ -669,11 +778,28 @@
                     return false;
                 }
 
-                if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
+                if (shouldUseInlineValidation(form)) {
+                    if (!validateFormInline(form)) {
+                        e.preventDefault();
+                        return false;
+                    }
+                } else if (typeof form.checkValidity === 'function' && !form.checkValidity()) {
                     return true;
                 }
 
                 setFormSubmittingState(form, true);
+            });
+
+            // Hapus error inline begitu pengguna mulai mengisi/mengubah field
+            $(document).on('input change', '.is-invalid', function() {
+                if (!isFieldEmpty(this)) {
+                    removeInlineError(this);
+                }
+            });
+
+            // Bersihkan error inline saat modal ditutup
+            $(document).on('hidden.bs.modal', '.modal', function() {
+                this.querySelectorAll('form').forEach(form => clearInlineValidation(form));
             });
 
             // Konfirmasi hapus global menggunakan SweetAlert2 dengan jenis & nama data
@@ -756,7 +882,6 @@
             });
         });
     </script>
-
 
     @stack('scripts')
 

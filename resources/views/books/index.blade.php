@@ -3,7 +3,7 @@
 @section('header', 'Koleksi Buku')
 
 @section('content')
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+<div class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-3">
     <a href="{{ route('books.create') }}" class="btn btn-std btn-brand">
         <i class="bi bi-plus-lg"></i><span>Buku Baru</span>
     </a>

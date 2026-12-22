@@ -55,7 +55,7 @@ class BookController extends Controller
     {
         $data = $request->validate([
             'judul'          => ['required', 'string', 'max:255'],
-            'isbn'           => ['required', 'string', 'max:13', 'unique:books,isbn'],
+            'isbn'           => ['nullable', 'string', 'max:13', 'unique:books,isbn'],
             'tahun_terbit'   => ['nullable', 'integer', 'min:1900', 'max:' . date('Y')],
             'sinopsis'       => ['nullable', 'string'],
             'cover_image'    => ['nullable', 'image', 'max:2048'],
@@ -99,7 +99,7 @@ class BookController extends Controller
     {
         $data = $request->validate([
             'judul'          => ['required', 'string', 'max:255'],
-            'isbn'           => ['required', 'string', 'max:13', "unique:books,isbn,{$book->id}"],
+            'isbn'           => ['nullable', 'string', 'max:13', "unique:books,isbn,{$book->id}"],
             'tahun_terbit'   => ['nullable', 'integer', 'min:1900', 'max:' . date('Y')],
             'sinopsis'       => ['nullable', 'string'],
             'cover_image'    => ['nullable', 'image', 'max:2048'],

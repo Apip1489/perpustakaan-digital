@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use PhpParser\Node\NullableType;
 
 return new class extends Migration
 {
@@ -11,7 +12,7 @@ return new class extends Migration
         Schema::create('books', function (Blueprint $table) {
             $table->id();
             $table->string('judul');
-            $table->string('isbn', 13)->unique();
+            $table->string('isbn', 13)->unique()->nullable();
             $table->year('tahun_terbit')->nullable();
             $table->text('sinopsis')->nullable();
             $table->string('cover_image')->nullable();

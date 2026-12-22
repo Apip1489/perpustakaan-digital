@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card shadow-sm">
-    <table class="table mb-0">
+    <table class="table mb-0 datatable">
         <thead><tr><th>Kode Transaksi</th><th>Buku</th><th>Tgl Pinjam</th><th>Batas Kembali</th><th>Tgl Kembali</th><th>Status</th></tr></thead>
         <tbody>
             @forelse($loans as $loan)
