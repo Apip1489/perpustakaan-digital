@@ -12,7 +12,10 @@ class Author extends Model
     protected $table = 'authors';
     const UPDATED_AT = null; // Tabel hanya memiliki created_at & deleted_at
 
-    protected $fillable = ['nama_penulis'];
+    protected $fillable = [
+        'nama_penulis',
+        'biografi',
+    ];
 
     public function books()
     {

@@ -122,8 +122,8 @@
                         <input type="text" name="nama_rak" id="editShelfNama" data-label="Nama Rak" class="form-control" required>
                     </div>
                     <div>
-                        <label class="form-label small text-muted">Deskripsi Lokasi <span class="text-danger">*</span></label>
-                        <input type="text" name="deskripsi_lokasi" id="editShelfLokasi" data-label="Deskripsi Lokasi" class="form-control" required>
+                        <label class="form-label small text-muted">Deskripsi Lokasi</label>
+                        <input type="text" name="deskripsi_lokasi" id="editShelfLokasi" data-label="Deskripsi Lokasi" class="form-control">
                     </div>
                 </div>
                 <div class="modal-footer">

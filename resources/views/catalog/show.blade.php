@@ -7,7 +7,7 @@
     <div class="card-body row">
         <div class="col-md-3">
             @if($book->cover_image)
-                <img src="{{ asset('storage/' . $book->cover_image) }}" class="img-fluid rounded">
+                <img src="{{ asset('storage/' . $book->cover_image) }}" class="img-fluid rounded" alt="Cover {{ $book->judul }}">
             @else
                 <div class="bg-light border rounded p-5 text-center text-muted">Tidak Ada Cover</div>
             @endif
@@ -16,9 +16,9 @@
             <h3>{{ $book->judul }}</h3>
             <table class="table table-sm table-borderless">
                 <tr><th width="160">ISBN</th><td>: {{ $book->isbn }}</td></tr>
-                <tr><th>Penulis</th><td>: {{ $book->authors->pluck('nama_penulis')->join(', ') }}</td></tr>
+                <tr><th>Penulis</th><td>: {{ $book->authors->pluck('nama_penulis')->join(', ') ?: '-' }}</td></tr>
                 <tr><th>Penerbit</th><td>: {{ $book->publisher->nama_penerbit ?? '-' }} ({{ $book->tahun_terbit }})</td></tr>
-                <tr><th>Kategori</th><td>: {{ $book->categories->pluck('nama_kategori')->join(', ') }}</td></tr>
+                <tr><th>Kategori</th><td>: {{ $book->categories->pluck('nama_kategori')->join(', ') ?: '-' }}</td></tr>
                 <tr><th>Edisi / Halaman</th><td>: {{ $book->edisi ?? '-' }} / {{ $book->jumlah_halaman ?? '-' }} hlm ({{ $book->bahasa }})</td></tr>
                 <tr><th>Stok Fisik</th><td>: {{ $book->stok_tersedia }} tersedia dari {{ $book->total_stok }} eksemplar</td></tr>
             </table>
@@ -26,6 +26,24 @@
         </div>
     </div>
 </div>
+
+@if($book->authors->isNotEmpty())
+<div class="card shadow-sm mb-4">
+    <div class="card-header bg-white fw-bold">Biografi Penulis (Pembeda Identitas)</div>
+    <div class="card-body">
+        <div class="vstack gap-2">
+            @foreach($book->authors as $author)
+                <div class="p-3 rounded border bg-light-subtle">
+                    <div class="fw-semibold">{{ $author->nama_penulis }}</div>
+                    <div class="small text-muted mt-1">
+                        {{ $author->biografi ?: 'Belum ada catatan biografi pembeda untuk penulis ini.' }}
+                    </div>
+                </div>
+            @endforeach
+        </div>
+    </div>
+</div>
+@endif
 
 @if($book->ebooks->isNotEmpty())
 <div class="card shadow-sm mb-4">

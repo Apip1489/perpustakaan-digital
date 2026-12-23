@@ -41,13 +41,19 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('publishers', PublisherController::class)->except(['create', 'show', 'edit']);
         Route::resource('categories', CategoryController::class)->except(['create', 'show', 'edit']);
         Route::resource('shelves', RakBukuController::class)->except(['create', 'show', 'edit']);
-        Route::resource('copies', EksemplarBukuController::class)->except(['show', 'edit']);
         Route::resource('ebooks', EbookController::class)->only(['index', 'create', 'store', 'destroy']);
 
+        // Halaman Eksemplar per Buku & Aksi Bulk
+        Route::get('/books/{book}/copies', [EksemplarBukuController::class, 'byBook'])->name('books.copies');
+        Route::post('/copies/bulk-store', [EksemplarBukuController::class, 'bulkStore'])->name('copies.bulk-store');
+        Route::put('/copies/bulk-update', [EksemplarBukuController::class, 'bulkUpdate'])->name('copies.bulk-update');
+        Route::delete('/copies/bulk-destroy', [EksemplarBukuController::class, 'bulkDestroy'])->name('copies.bulk-destroy');
+        Route::resource('copies', EksemplarBukuController::class)->except(['show', 'edit']);
+
+        // Sirkulasi & Denda
         Route::resource('members', MemberController::class);
         Route::resource('loans', PeminjamanController::class)->only(['index', 'create', 'store', 'show']);
         Route::resource('returns', PengembalianController::class)->only(['index', 'create', 'store']);
-
         Route::get('/fines', [DendaController::class, 'index'])->name('fines.index');
         Route::post('/fines/{fine}/payments', [DendaController::class, 'pay'])->name('fines.pay');
 
@@ -58,15 +64,6 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/returns', [ReportController::class, 'returns'])->name('returns');
             Route::get('/fines', [ReportController::class, 'fines'])->name('fines');
         });
-
-        // Halaman Eksemplar per Buku (seperti halaman show)
-        Route::get('/books/{book}/copies', [EksemplarBukuController::class, 'byBook'])->name('books.copies');
-
-        // Aksi Bulk & CRUD Eksemplar
-        Route::post('/copies/bulk-store', [EksemplarBukuController::class, 'bulkStore'])->name('copies.bulk-store');
-        Route::put('/copies/bulk-update', [EksemplarBukuController::class, 'bulkUpdate'])->name('copies.bulk-update');
-        Route::delete('/copies/bulk-destroy', [EksemplarBukuController::class, 'bulkDestroy'])->name('copies.bulk-destroy');
-        Route::resource('copies', EksemplarBukuController::class)->only(['store', 'update', 'destroy']);
     });
 
     // Hak Akses Khusus Admin
